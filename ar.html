@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Invernadero AR + QR</title>
+
+<!-- A-Frame -->
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+<!-- AR.js -->
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+<!-- Librería para generar QR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  text-align:center;
+}
+
+#qr-container{
+  position:fixed;
+  top:10px;
+  left:10px;
+  background:white;
+  padding:10px;
+  border-radius:10px;
+  z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="qr-container">
+  <h3>Escanea para abrir en tu celular 📱</h3>
+  <div id="qrcode"></div>
+</div>
+
+<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+
+  <a-marker preset="hiro">
+    <a-text 
+      value="🌿 Tomate\nTemp: 22°C\nHumedad: 70%"
+      position="0 0.5 0"
+      align="center"
+      color="green"
+      width="4">
+    </a-text>
+
+    <a-box position="0 0 0" material="color: #4CAF50"></a-box>
+  </a-marker>
+
+  <a-entity camera></a-entity>
+
+</a-scene>
+
+<script>
+// Genera QR con la URL actual
+new QRCode(document.getElementById("qrcode"), {
+  text: window.location.href,
+  width: 150,
+  height: 150
+});
+</script>
+
+</body>
+</html>
